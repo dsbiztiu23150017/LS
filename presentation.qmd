@@ -24,6 +24,6 @@ RQ：離脱時期、レビューの賛否に応じてレビュートピックに
 仮説：初期の高評価と長期の低評価にはレビュー内容に相関があるのではないか
 
 
-<video width="100%" controls playsinline>
+<video width="100%" controls playsinline preload="metadata" poster="movies/shortstage.png">
  <source src="movies/shortstage.mp4" type="video/mp4">
 </video>

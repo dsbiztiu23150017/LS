@@ -4,3 +4,4 @@ seminar_research_final.Rproj
 .RData
 /.quarto/
 **/*.quarto_ipynb
+.positai

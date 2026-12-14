@@ -1,0 +1,1 @@
+ffmpeg -i movies/shortstage.mp4 -ss 24 -frames:v 1 movies/shortstage.png
