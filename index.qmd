@@ -1,6 +1,14 @@
 ---
-title: "最終発表"
-format: html
+title: "index"
+#format: html
+number-sections: false
 ---
 
-# 最終発表
+# 目次 {.unnumbered}
+
+## 本編 {.unnumbered}
+
+1. [研究発表](presentation.qmd)
+2. [振り返り](conclusion.qmd)
+
+
