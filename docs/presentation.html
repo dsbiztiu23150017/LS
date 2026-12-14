@@ -46,9 +46,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-59b6da75df3a5664e224ba7be699d449.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
-<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -142,9 +139,15 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">目次</h2>
    
   <ul>
-  <li><a href="#最終発表" id="toc-最終発表" class="nav-link active" data-scroll-target="#最終発表">最終発表</a></li>
-  <li><a href="#研究件名" id="toc-研究件名" class="nav-link" data-scroll-target="#研究件名">研究件名</a></li>
+  <li><a href="#研究件名" id="toc-研究件名" class="nav-link active" data-scroll-target="#研究件名">研究件名</a></li>
   <li><a href="#背景リサーチクエスチョンと仮説" id="toc-背景リサーチクエスチョンと仮説" class="nav-link" data-scroll-target="#背景リサーチクエスチョンと仮説">背景・リサーチクエスチョンと仮説</a></li>
+  <li><a href="#概要" id="toc-概要" class="nav-link" data-scroll-target="#概要">概要</a></li>
+  <li><a href="#研究推移" id="toc-研究推移" class="nav-link" data-scroll-target="#研究推移">研究推移</a></li>
+  <li><a href="#エージェント構築" id="toc-エージェント構築" class="nav-link" data-scroll-target="#エージェント構築">エージェント構築</a>
+  <ul class="collapse">
+  <li><a href="#ルールベースエージェントの作成" id="toc-ルールベースエージェントの作成" class="nav-link" data-scroll-target="#ルールベースエージェントの作成">ルールベースエージェントの作成</a></li>
+  <li><a href="#機械学習エージェントの作成" id="toc-機械学習エージェントの作成" class="nav-link" data-scroll-target="#機械学習エージェントの作成">機械学習エージェントの作成</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -176,30 +179,100 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="最終発表" class="level1">
-<h1>最終発表</h1>
-</section>
 <section id="研究件名" class="level1">
 <h1>研究件名</h1>
 <p>機械学習を用いた空戦エージェントの開発</p>
 </section>
 <section id="背景リサーチクエスチョンと仮説" class="level1">
 <h1>背景・リサーチクエスチョンと仮説</h1>
-<p>近年のゲーム市場におけるPCゲームの台頭は凄まじく、プラットフォーム「Steam」を中心として幅広い層に普及している。そんな中の運営において、新規顧客の獲得コストは往々にして維持コストよりも増大する傾向にあるため、プレイヤーの離脱要因を特定し維持率を向上させることは大きな課題だと思う。</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="images/AC5main.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="図１：空戦AI"><img src="images/AC5main.png" class="img-fluid figure-img" alt="図１：空戦AI"></a></p>
-<figcaption>図１：空戦AI</figcaption>
+<p>近年のデータサイエンス業界において、深層学習はもはや必須と言っても過言ではないほどの普及を見せている。産業界から防衛分野に至るまで、その需要が急速に拡大していく中でその技術の検証の場の1つとしてこの空戦AIコンペティションも名を連ねている。こうしたコンペは単なるスコア競争の大会ではなく、制約がある条件や環境下で如何にして強力なモデルを構築するかという実践的な機械学習の検証の場として機能している。データサイエンスの分野に踏み込もうとしている身として、このコンペは機械学習に対する知見を深めるまたとない機会だと感じ、今回参加するに至った。</p>
+<p>私が参加したのは防衛装備庁主催の第５回空戦AIチャレンジである。 <img src="images/AC5main.png" class="img-fluid" alt="図１：空戦AIチャレンジ"></p>
+<p>また、今回参加するにあたって基軸となる指針として、「対戦型空戦AIのシミュレーション環境において、強化学習エージェントが他の機体やルールベース機に対して高い勝率を獲得するにはどんな戦術が有効か」をテーマにしこれをRQとする。</p>
+<p>仮説：多くの条件付けをし、重みに柔軟性を持たせることで強力なAIを作ることが出来るのではないか</p>
+</section>
+<section id="概要" class="level1">
+<h1>概要</h1>
+<p>まず、空戦AIの概要を説明する。 戦闘機と護衛機で編成を組み、指定された空間で敵と戦う空戦ゲームシミュレーションである。</p>
+<p><img src="images/AC5explain.png" class="img-fluid" alt="図１：空戦AIチャレンジ説明"> このように護衛艦1機と戦闘機4機でチームを組み、様々な相手と戦う仕組みになっている。 敵の護衛機を倒したらこちらの勝利、逆にこちらの護衛機を倒されたらこちらの負けである。 制限時間があり、1800sを超えたら引き分けとなる 場外に一定時間出続けるとペナルティ負けとなる</p>
+<p>更に、今回のコンペの点数計算として 勝者 ・勝利点0.6に加え、命中率ボーナス(0<sub>0.1)と時間ボーナス(0</sub>0.1) 敗者 ・１- (勝者の得点) となっているため、試合展開が点数に繋がりやすい条件になっている。</p>
+<p>また、ボーナスの詳細として、 ・900s以内の撃破で時間に応じたボーナス点付与 ・誘導弾の命中率に基づくボーナス点付与 となっているため、この二つの要素を特に気にしていきたい所。</p>
+<p>このコンペにはオープンとユースの二つの部門があり、今回参加するのはユース部門である。 部門の概要は以下の通りである。</p>
+<div id="tbl-winrate" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-winrate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;5.1: 空戦AIコンペ概要
+</figcaption>
+<div aria-describedby="tbl-winrate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">部門</th>
+<th style="text-align: left;">オープン部門</th>
+<th style="text-align: center;">ユース部門</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">行動空間</td>
+<td style="text-align: left;">3次元</td>
+<td style="text-align: center;">2次元</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">機体性能</td>
+<td style="text-align: left;">ランダム</td>
+<td style="text-align: center;">固定</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">相手機観測可否</td>
+<td style="text-align: left;">レーダー：自陣営で捕捉した相手機のみ観測可</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">IRST：自陣営で捕捉した相手機のみ観測可</td>
+<td style="text-align: left;">レーダ： 自陣営で捕捉した相手機のみ観測可</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">IRST ： 常に全ての相手機を観測可</td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">懸賞</td>
+<td style="text-align: left;">最大70万円</td>
+<td style="text-align: center;">最大25万円</td>
+</tr>
+</tbody>
+</table>
+</div>
 </figure>
 </div>
-<p>今回はSteamのユーザーレビューの特性を利用し、テキストマイニングを行うことでそのゲームの本質を分析し、同時にそのジャンルの特徴や課題（離脱要因）を明らかにするのが目的である。さらに、今回のデータに含まれているプレイ時間（ユーザーフェーズ）などと結び付けて分析することでユーザーの熟練度に応じた動的な課題も明らかにできる。</p>
-<p>RQ：離脱時期、レビューの賛否に応じてレビュートピックに統計的に有意な差は現れるか</p>
-<p>仮説：初期の高評価と長期の低評価にはレビュー内容に相関があるのではないか</p>
+<p>ユース部門の機体性能として、 ・ミサイルは各戦闘機が６個ずつ所持 ・速度固定 ・護衛機の行動固定 が設けられている</p>
+</section>
+<section id="研究推移" class="level1">
+<h1>研究推移</h1>
+<p>今回の研究の推移として、</p>
+<p>ルールベースエージェントの作成 　　　　　　　↓ 強化学習エージェントの作成 　　　　　　　↓ 　　　　　最終提出</p>
+<p>となるが、まだ最終提出まで３日残っており、最終スコアはまだ出ていない。 よって現時点での到達点の発表となる。</p>
+</section>
+<section id="エージェント構築" class="level1">
+<h1>エージェント構築</h1>
+<section id="ルールベースエージェントの作成" class="level2">
+<h2 class="anchored" data-anchor-id="ルールベースエージェントの作成">ルールベースエージェントの作成</h2>
+</section>
+<section id="機械学習エージェントの作成" class="level2">
+<h2 class="anchored" data-anchor-id="機械学習エージェントの作成">機械学習エージェントの作成</h2>
 <video width="100%" controls="" playsinline="" poster="movies/shortstage.png">
 <source src="movies/shortstage_web.mp4" type="video/mp4">
 </video>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -616,38 +689,6 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </nav>
 </div> <!-- /content -->
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
-(function() {
-  let previousOnload = window.onload;
-  window.onload = () => {
-    if (previousOnload) {
-      previousOnload();
-    }
-    lightboxQuarto.on('slide_before_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      const href = trigger.getAttribute('href');
-      if (href !== null) {
-        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
-        if (imgEl !== null) {
-          const srcAttr = imgEl.getAttribute("src");
-          if (srcAttr && srcAttr.startsWith("data:")) {
-            slideConfig.href = srcAttr;
-          }
-        }
-      } 
-    });
-  
-    lightboxQuarto.on('slide_after_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(slideNode);
-      }
-    });
-  
-  };
-  
-})();
-          </script>
 
 
 
