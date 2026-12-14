@@ -1,6 +1,6 @@
 project:
   type: book  #website
-  output-dir: thesis
+  output-dir: docs
   resources:
     - images/
     - movies/
