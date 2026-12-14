@@ -1,0 +1,57 @@
+project:
+  type: book
+  output-dir: docs
+  resources:
+    - ref/
+    - css/
+
+book:
+  title: "強化学習を用いた自立空戦AIの育成"
+  author: "東京国際大学 商学部 <br>データサイエンスコース<br>栗原　爽汰"
+  date: today
+  chapters:
+    - R/最終発表.qmd
+
+bibliography: ref/references.bib
+
+format:
+  html:
+    embed-resources: false
+    lightbox: true
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    number-depth: 2
+    code-line-numbers: false
+    code-copy: true
+    code-fold: true
+    theme: [default, css/custom.scss]
+    reference-location: margin
+    citation-location: margin
+    fig-align: center
+    fig-cap-location: bottom
+    tbl-cap-location: top
+    df-print: paged
+    lang: ja
+    mermaid:
+      theme: default
+language:
+  title-block-author-single: "Sota Kurihara"
+  title-block-author-plural: "作成者"
+  title-block-published: "2026/12/15"
+  section-title-appendices: "付録"
+crossref:
+  fig-title: "図"
+  tbl-title: "表"
+  eq-title: "式"
+  sec-prefix: "節"
+  fig-prefix: "図"
+  tbl-prefix: "表"
+  eq-prefix: "式"
+  ref-hyperlink: true
+execute:
+  echo: false
+  cache: false
+  freeze: false
+editor:
+  render-on-save: true
