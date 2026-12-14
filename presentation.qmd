@@ -25,5 +25,5 @@ RQ：離脱時期、レビューの賛否に応じてレビュートピックに
 
 
 <video width="100%" controls playsinline>
-<source src="movies/shortstage.mp4" type="video/mp4">
+ <source src="movies/shortstage.mp4" type="video/mp4">
 </video>
