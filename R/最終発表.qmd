@@ -1,0 +1,6 @@
+---
+title: "最終発表"
+author: "栗原　爽汰"
+format: html
+---
+
