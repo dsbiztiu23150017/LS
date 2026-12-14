@@ -3,7 +3,7 @@
     "path": "C:/Users/Sota al/01_TIU/01_DS/04_senior_seminar/seminar_research_final/.gitignore",
     "project_path": ".gitignore",
     "type": "gitignore",
-    "hash": "0",
+    "hash": "3896364602",
     "contents": "",
     "dirty": false,
     "created": 1797229161822.0,
@@ -11,14 +11,16 @@
     "relative_order": 3,
     "properties": {
         "source_window_id": "",
-        "Source": "Source"
+        "Source": "Source",
+        "cursorPosition": "0,28",
+        "scrollLine": "0"
     },
     "folds": "",
-    "lastKnownWriteTime": 1797229005,
+    "lastKnownWriteTime": 1797229898,
     "encoding": "UTF-8",
     "collab_server": "",
     "source_window": "",
-    "last_content_update": 1797229005,
+    "last_content_update": 1797229898741,
     "read_only": false,
     "read_only_alternatives": []
 }
