@@ -2,3 +2,5 @@ seminar_research_final.Rproj
 .Rproj.user/
 .Rhistory
 .RData
+/.quarto/
+**/*.quarto_ipynb

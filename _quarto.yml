@@ -1,18 +1,22 @@
 project:
-  type: book
+  type: website  #book
   output-dir: docs
   resources:
-    - ref/
-    - css/
+    - images/
+    - movies/
+  render: 
+    - index.qmd   #最終発表.qmd
+#book:
+  #title: "強化学習を用いた自立空戦AIの育成"
+  #author: "東京国際大学 商学部 <br>データサイエンスコース<br>栗原　爽汰"
+  #date: today
+  #chapters:
+    #- 最終発表.qmd
 
-book:
-  title: "強化学習を用いた自立空戦AIの育成"
-  author: "東京国際大学 商学部 <br>データサイエンスコース<br>栗原　爽汰"
-  date: today
-  chapters:
-    - R/最終発表.qmd
+#bibliography: ref/references.bib
 
-bibliography: ref/references.bib
+website:
+  title: "空戦AIの研究発表"
 
 format:
   html:
