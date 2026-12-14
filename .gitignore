@@ -5,3 +5,4 @@ seminar_research_final.Rproj
 /.quarto/
 **/*.quarto_ipynb
 .positai
+movies/rawmovie/

@@ -140,12 +140,21 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#研究件名" id="toc-研究件名" class="nav-link active" data-scroll-target="#研究件名">研究件名</a></li>
-  <li><a href="#背景リサーチクエスチョンと仮説" id="toc-背景リサーチクエスチョンと仮説" class="nav-link" data-scroll-target="#背景リサーチクエスチョンと仮説">背景・リサーチクエスチョンと仮説</a></li>
+  <li><a href="#背景リサーチクエスチョンと仮説" id="toc-背景リサーチクエスチョンと仮説" class="nav-link" data-scroll-target="#背景リサーチクエスチョンと仮説">背景・リサーチクエスチョンと仮説</a>
+  <ul class="collapse">
+  <li><a href="#背景" id="toc-背景" class="nav-link" data-scroll-target="#背景">背景</a></li>
+  <li><a href="#rq" id="toc-rq" class="nav-link" data-scroll-target="#rq">RQ</a></li>
+  <li><a href="#仮説" id="toc-仮説" class="nav-link" data-scroll-target="#仮説">仮説</a></li>
+  </ul></li>
   <li><a href="#概要" id="toc-概要" class="nav-link" data-scroll-target="#概要">概要</a></li>
   <li><a href="#研究推移" id="toc-研究推移" class="nav-link" data-scroll-target="#研究推移">研究推移</a></li>
   <li><a href="#エージェント構築" id="toc-エージェント構築" class="nav-link" data-scroll-target="#エージェント構築">エージェント構築</a>
   <ul class="collapse">
-  <li><a href="#ルールベースエージェントの作成" id="toc-ルールベースエージェントの作成" class="nav-link" data-scroll-target="#ルールベースエージェントの作成">ルールベースエージェントの作成</a></li>
+  <li><a href="#ルールベースエージェントの作成" id="toc-ルールベースエージェントの作成" class="nav-link" data-scroll-target="#ルールベースエージェントの作成">ルールベースエージェントの作成</a>
+  <ul class="collapse">
+  <li><a href="#標準型" id="toc-標準型" class="nav-link" data-scroll-target="#標準型">標準型</a></li>
+  <li><a href="#v字型" id="toc-v字型" class="nav-link" data-scroll-target="#v字型">V字型</a></li>
+  </ul></li>
   <li><a href="#機械学習エージェントの作成" id="toc-機械学習エージェントの作成" class="nav-link" data-scroll-target="#機械学習エージェントの作成">機械学習エージェントの作成</a></li>
   </ul></li>
   </ul>
@@ -185,17 +194,26 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="背景リサーチクエスチョンと仮説" class="level1">
 <h1>背景・リサーチクエスチョンと仮説</h1>
+<section id="背景" class="level3">
+<h3 class="anchored" data-anchor-id="背景">背景</h3>
 <p>近年のデータサイエンス業界において、深層学習はもはや必須と言っても過言ではないほどの普及を見せている。産業界から防衛分野に至るまで、その需要が急速に拡大していく中でその技術の検証の場の1つとしてこの空戦AIコンペティションも名を連ねている。こうしたコンペは単なるスコア競争の大会ではなく、制約がある条件や環境下で如何にして強力なモデルを構築するかという実践的な機械学習の検証の場として機能している。データサイエンスの分野に踏み込もうとしている身として、このコンペは機械学習に対する知見を深めるまたとない機会だと感じ、今回参加するに至った。</p>
 <p>私が参加したのは防衛装備庁主催の第５回空戦AIチャレンジである。 <img src="images/AC5main.png" class="img-fluid" alt="図１：空戦AIチャレンジ"></p>
+</section>
+<section id="rq" class="level3">
+<h3 class="anchored" data-anchor-id="rq">RQ</h3>
 <p>また、今回参加するにあたって基軸となる指針として、「対戦型空戦AIのシミュレーション環境において、強化学習エージェントが他の機体やルールベース機に対して高い勝率を獲得するにはどんな戦術が有効か」をテーマにしこれをRQとする。</p>
+</section>
+<section id="仮説" class="level3">
+<h3 class="anchored" data-anchor-id="仮説">仮説</h3>
 <p>仮説：多くの条件付けをし、重みに柔軟性を持たせることで強力なAIを作ることが出来るのではないか</p>
+</section>
 </section>
 <section id="概要" class="level1">
 <h1>概要</h1>
-<p>まず、空戦AIの概要を説明する。 戦闘機と護衛機で編成を組み、指定された空間で敵と戦う空戦ゲームシミュレーションである。</p>
-<p><img src="images/AC5explain.png" class="img-fluid" alt="図１：空戦AIチャレンジ説明"> このように護衛艦1機と戦闘機4機でチームを組み、様々な相手と戦う仕組みになっている。 敵の護衛機を倒したらこちらの勝利、逆にこちらの護衛機を倒されたらこちらの負けである。 制限時間があり、1800sを超えたら引き分けとなる 場外に一定時間出続けるとペナルティ負けとなる</p>
-<p>更に、今回のコンペの点数計算として 勝者 ・勝利点0.6に加え、命中率ボーナス(0<sub>0.1)と時間ボーナス(0</sub>0.1) 敗者 ・１- (勝者の得点) となっているため、試合展開が点数に繋がりやすい条件になっている。</p>
-<p>また、ボーナスの詳細として、 ・900s以内の撃破で時間に応じたボーナス点付与 ・誘導弾の命中率に基づくボーナス点付与 となっているため、この二つの要素を特に気にしていきたい所。</p>
+<p>まず、空戦AIの概要を説明する。 <br>戦闘機と護衛機で編成を組み、指定された空間で敵と戦う空戦ゲームシミュレーションである。</p>
+<p><img src="images/AC5explain.png" class="img-fluid" alt="図１：空戦AIチャレンジ説明"> このように護衛艦1機と戦闘機4機でチームを組み、様々な相手と戦う仕組みになっている。 <br>敵の護衛機を倒したらこちらの勝利、逆にこちらの護衛機を倒されたらこちらの負けである。 <br>制限時間があり、1800sを超えたら引き分けとなる <br>場外に一定時間出続けるとペナルティ負けとなる</p>
+<p>更に、今回のコンペの点数計算として <br>勝者 <br>・勝利点0.6に加え、命中率ボーナス(0ー0.1)と時間ボーナス(0ー0.1) <br>敗者 <br>・１- (勝者の得点) <br>となっているため、試合展開が点数に繋がりやすい条件になっている。</p>
+<p>また、ボーナスの詳細として、 <br>・900s以内の撃破で時間に応じたボーナス点付与 <br>・誘導弾の命中率に基づくボーナス点付与 となっているため、この二つの要素を特に気にしていきたい所。</p>
 <p>このコンペにはオープンとユースの二つの部門があり、今回参加するのはユース部門である。 部門の概要は以下の通りである。</p>
 <div id="tbl-winrate" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -229,18 +247,8 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td style="text-align: left;">相手機観測可否</td>
-<td style="text-align: left;">レーダー：自陣営で捕捉した相手機のみ観測可</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">IRST：自陣営で捕捉した相手機のみ観測可</td>
-<td style="text-align: left;">レーダ： 自陣営で捕捉した相手機のみ観測可</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">IRST ： 常に全ての相手機を観測可</td>
-<td style="text-align: left;"></td>
-<td style="text-align: center;"></td>
+<td style="text-align: left;">レーダー：自陣営で捕捉した相手機のみ観測可<br>IRST：自陣営で捕捉した相手機のみ観測可</td>
+<td style="text-align: center;">レーダ： 自陣営で捕捉した相手機のみ観測可<br>IRST ： 常に全ての相手機を観測可</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">懸賞</td>
@@ -252,23 +260,50 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </figure>
 </div>
-<p>ユース部門の機体性能として、 ・ミサイルは各戦闘機が６個ずつ所持 ・速度固定 ・護衛機の行動固定 が設けられている</p>
+<p>ユース部門の機体性能として、 <br>・ミサイルは各戦闘機が６個ずつ所持 <br>・速度固定 <br>・護衛機の行動固定 <br>が設けられている</p>
+<p>なお、今回の研究ではIRSTの存在に気づいておらず、その性能を十分に発揮することが出来ていない。これを組み込むことでより良い戦術を作れるが、そこは今後の課題点である。</p>
 </section>
 <section id="研究推移" class="level1">
 <h1>研究推移</h1>
-<p>今回の研究の推移として、</p>
-<p>ルールベースエージェントの作成 　　　　　　　↓ 強化学習エージェントの作成 　　　　　　　↓ 　　　　　最終提出</p>
-<p>となるが、まだ最終提出まで３日残っており、最終スコアはまだ出ていない。 よって現時点での到達点の発表となる。</p>
+<p>今回の研究の推移として、 <br> <br>ルールベースエージェントの作成 <br>　　　　　　　↓ <br>強化学習エージェントの作成 <br>　　　　　　　↓ <br>　　　　　最終提出</p>
+<p><br>となるが、まだ最終提出まで３日残っており、最終スコアはまだ出ていない。 <br>よって現時点での到達点の発表となる。</p>
 </section>
 <section id="エージェント構築" class="level1">
 <h1>エージェント構築</h1>
 <section id="ルールベースエージェントの作成" class="level2">
 <h2 class="anchored" data-anchor-id="ルールベースエージェントの作成">ルールベースエージェントの作成</h2>
+<section id="標準型" class="level3">
+<h3 class="anchored" data-anchor-id="標準型">標準型</h3>
+<p>まずは、空戦AIを理解するためにチュートリアルに入っていた基本的なエージェント同士を戦わせて、動きを確認する。</p>
+<video width="100%" controls="" playsinline="" poster="movies/thumnail/ver1.png">
+<source src="movies/movies/ver1.mp4" type="video/mp4">
+</video>
+<p>このように、移動・発射の２つの行動を駆使して敵を倒す仕組みになっている。</p>
+<p>手始めに、ミサイル発射を強化して、連発できるようにした結果がこちら。この時の自チームは青である。</p>
+<video width="100%" controls="" playsinline="" poster="movies/thumnail/ver1.2alter.png">
+<source src="movies/movies/ver1.2alter.mp4" type="video/mp4">
+</video>
+<p>敵を素早く倒せるようになったのが見て取れる。</p>
+<p>しかし、護衛機の元にたどり着いても残弾が残り一発しかなく、それも外してしまっている。 ここまで敵を倒しても、敵の護衛機を倒せずに時間切れとなってしまっては0.5点しかもらえない。もし勝ってたら、勝ち点0.6に加え、時間報酬と命中報酬も獲得できるため、1.5倍ほどの点差がつく可能性も考えられる。</p>
+<p>ミサイルの発射距離、残弾管理の重要性が分かる一戦となっている。</p>
+</section>
+<section id="v字型" class="level3">
+<h3 class="anchored" data-anchor-id="v字型">V字型</h3>
+<p>ここからは先ほど作った標準型を対戦相手とし、新しい戦略の型を開発していこうと思う。</p>
+<p>この戦略では、上下二手に分かれてＶ字型に動くことで、</p>
+<p>・敵の意表を突いて攻撃 <br>・索敵範囲の拡大 <br>・挟み撃ちによる敵レーダーの錯乱 <br>・敵護衛機への接近しやすさ</p>
+<p>などを狙ったものになっている。</p>
+<p>実際に戦ってみて、勝利パターンと敗北パターンの両方が取得できたので見て行こうと思う。</p>
+<p>まずは勝利パターン。</p>
+<video width="100%" controls="" playsinline="" poster="movies/thumnail/Vshapewin.png">
+<source src="movies/movies/Vshapewin.mp4" type="video/mp4">
+</video>
+</section>
 </section>
 <section id="機械学習エージェントの作成" class="level2">
 <h2 class="anchored" data-anchor-id="機械学習エージェントの作成">機械学習エージェントの作成</h2>
-<video width="100%" controls="" playsinline="" poster="movies/shortstage.png">
-<source src="movies/shortstage_web.mp4" type="video/mp4">
+<video width="100%" controls="" playsinline="" poster="movies/thumnail/shortstage.png">
+<source src="movies/movies/shortstage_web.mp4" type="video/mp4">
 </video>
 
 
