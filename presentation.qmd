@@ -28,8 +28,8 @@ number-sections: false
 まず、空戦AIの概要を説明する。
 <br>戦闘機と護衛機で編成を組み、指定された空間で敵と戦う空戦ゲームシミュレーションである。
 
-![図１：空戦AIチャレンジ説明](images/AC5explain.png)
-このように護衛艦1機と戦闘機4機でチームを組み、様々な相手と戦う仕組みになっている。
+![図２：空戦AIチャレンジ説明](images/AC5explain.png)
+この図２のように護衛艦1機と戦闘機4機でチームを組み、様々な相手と戦う仕組みになっている。
 <br>敵の護衛機を倒したらこちらの勝利、逆にこちらの護衛機を倒されたらこちらの負けである。
 <br>制限時間があり、1800sを超えたら引き分けとなる
 <br>場外に一定時間出続けるとペナルティ負けとなる
@@ -87,7 +87,7 @@ number-sections: false
 ### 標準型
 まずは、空戦AIを理解するためにチュートリアルに入っていた基本的なエージェント同士を戦わせて、動きを確認する。
 
-<video width="100%" controls playsinline poster="movies/thumnail/ver1.png">
+<video width="100%" controls playsinline poster="movies/thumnail/ver1.png" onloadedmetadata="this.playbackRate = 2.0;">
   <source src="movies/movies/ver1.mp4" type="video/mp4">
 </video>
 
@@ -95,7 +95,7 @@ number-sections: false
 
 手始めに、ミサイル発射を強化して、連発できるようにした結果がこちら。この時の自チームは青である。
 
-<video width="100%" controls playsinline poster="movies/thumnail/ver1.2alter.png">
+<video width="100%" controls playsinline poster="movies/thumnail/ver1.2alter.png" onloadedmetadata="this.playbackRate = 2.0;">
   <source src="movies/movies/ver1.2alter.mp4" type="video/mp4">
 </video>
 
@@ -103,9 +103,11 @@ number-sections: false
 敵を素早く倒せるようになったのが見て取れる。
 
 しかし、護衛機の元にたどり着いても残弾が残り一発しかなく、それも外してしまっている。
-ここまで敵を倒しても、敵の護衛機を倒せずに時間切れとなってしまっては0.5点しかもらえない。もし勝ってたら、勝ち点0.6に加え、時間報酬と命中報酬も獲得できるため、1.5倍ほどの点差がつく可能性も考えられる。
+ここまで敵を倒しても、敵の護衛機を倒せずに時間切れとなってしまっては0.5点しかもらえない。もしここで勝ち切れていたら、勝ち点0.6に加え、時間報酬と命中報酬も獲得できるため、1.5倍ほどの点差がつく可能性も考えられる。
 
 ミサイルの発射距離、残弾管理の重要性が分かる一戦となっている。
+
+
 
 ### V字型
 
@@ -121,22 +123,362 @@ number-sections: false
 などを狙ったものになっている。
 
 実際に戦ってみて、勝利パターンと敗北パターンの両方が取得できたので見て行こうと思う。
+<br>この時の自編成は赤色である。
 
 まずは勝利パターン。
 
-<video width="100%" controls playsinline poster="movies/thumnail/Vshapewin.png">
+<video width="100%" controls playsinline poster="movies/thumnail/Vshapewin.png" onloadedmetadata="this.playbackRate = 2.0;">
   <source src="movies/movies/Vshapewin.mp4" type="video/mp4">
 </video>
 
+この戦術がうまく機能すると、この例のように敵を翻弄することが可能になる。この動画では上の機体達に敵が誘導され、下ルートの機体が敵からの妨害を受けずに敵護衛艦へと到達出来ている。誘導している味方が倒されたとしても、その間に稼いだ距離があるため、敵が自陣に到達するよりも前に敵陣へ乗り込むことが出来る。また、戦闘面においても2機一組で動いているため、敵1機と遭遇してもミサイルの数で圧倒できる可能性があるのが強みである。
 
 
+このように先ほどの戦略より強いかと思われたV字型にも、弱点が存在する。
+
+<video width="100%" controls playsinline poster="movies/thumnail/Vshapelose.png" onloadedmetadata="this.playbackRate = 2.0;">
+  <source src="movies/movies/Vshapelose.mp4" type="video/mp4">
+</video>
+
+この動画を見ると先ほどとは打って変わって弱みが浮き彫りになってくる。いくつか考えられるので順に羅列していこうと思う。
+
+<br>・開始位置
+<br>このコンペでは戦闘機の初期位置が毎回ランダムに決まるため、このように思うようにV字を描けないことがある。
+<br>・被弾率の上昇
+<br>2機重なって移動する事には弱みもある。敵がミサイルを同時に複数発射した場合、巻き込まれ事故が発生してしまう可能性が高い。機体の速度や旋回性能に制限が設けられている都合上、そのような状況に陥った際に二人とも生存できる可能性は限りなく低くなってしまう。
+<br>・狙撃対象の重複
+<br>レーダー関連に何らかの工夫を凝らさないと、同じ敵を狙ってミサイルを無駄にしてしまったり、敵からの反撃を許してしまう場面が増えてしまう。
+
+更にこれはこの作戦に限った話ではないが、当たる敵が多種多様なことを考えても、柔軟性の面でこの作戦は問題があると言える。
+敵が想定と違う行動を取っただけでこの作戦が破綻する可能性は十分にあると感じた。
+
+このようなピーキーな作戦は刺さる敵には勝てるが、結局勝率はそこまで出せずにスコアが伸び悩んでしまうのがもったいないところである。
+
+
+
+この課題点に対する解決案として、レーダーを常に左右に振る作戦を組み込んでみた。
+その時の映像がこれである。
+
+<video width="100%" controls playsinline poster="movies/thumnail/V1.3win.png" onloadedmetadata="this.playbackRate = 2.0;">
+  <source src="movies/movies/V1.3win.mp4" type="video/mp4">
+</video>
+
+
+レーダーを振ることで敵を早く検知しやすくなり、先ほどよりも機動力が上がっているのが見て取れる。次の行動へのつなげやすさもあり、先ほどの懸念点である中央抜けもこの方式だと軽減できそうでかなり好印象である。
+
+現に、現時点でのルールベースエージェントの中で２番目に高いスコアを記録している。しかし、この作戦も漏れなくルールベースによる行動の固定化に縛られているため、スコアが伸び悩んでいるのが現状である。
+
+
+### ３点攻め型
+
+次に試してみたのは先ほどの標準型とV字型を組み合わせた３点分離型である。
+<br>しかし、中央の被弾事故の多さと翼撃機の対応力の減少により、あまり良い成績を発揮できなかった。
+<br>参考までに動画を添付しておく。
+
+<video width="100%" controls playsinline poster="movies/thumnail/v1.5.png" onloadedmetadata="this.playbackRate = 2.0;">
+  <source src="movies/movies/v1.5.mp4" type="video/mp4">
+</video>
+
+
+### 扇型
+
+この戦略が今回のルールベース方式での最後の型となっている。徐々に扇形に展開していくことで敵の発見率を上げ、かつ味方の戦闘に巻き込まれない間隔をあけることをコンセプトとした戦術である。結論から言うと、この型が一番高スコアを獲得することが出来た。自分の戦略同士の対決でも高確率でこの型が勝利しているので、今までの戦術内の最強で間違いないと言えるだろう。
+
+この型を作るにあたって、これまでの型の反省点を改善したものを作るという明確な目標があった。
+<br>そのため、
+<br>・味方との距離感
+<br>・敵の討ち漏らし
+<br>・機動力
+<br>・残弾数
+<br>・ミサイルの発射距離
+<br>　のすべてをカバーするようにしようとした結果、この扇形陣形が一番良いのではないかという結論に至った。
+
+実際に戦ってみた映像がこちら。
+
+<video width="100%" controls playsinline poster="movies/thumnail/v1.6win.png" onloadedmetadata="this.playbackRate = 2.0;">
+  <source src="movies/movies/v1.6win.mp4" type="video/mp4">
+</video>
+
+
+そして、ここから更に回避面での改良を加えたものがこちら。
+
+<video width="100%" controls playsinline poster="movies/thumnail/.png" onloadedmetadata="this.playbackRate = 2.0;">
+  <source src="movies/movies/.mp4" type="video/mp4">
+</video>
+
+敵からの攻撃を早めに回避するように意識しているのが伝わると思う。
+
+
+最後に距離感の数値などに調整を加えて出来上がった完成系がこちら。
+
+<video width="100%" controls playsinline poster="movies/thumnail/.png" onloadedmetadata="this.playbackRate = 2.0;">
+  <source src="movies/movies/.mp4" type="video/mp4">
+</video>
+
+敵からの攻撃を華麗に避けつつ、ミサイルがほぼ当たる距離まで入り込んでから発射しているのが分かる。その後もレーダーを振って奇襲に備えたりとルールベースエージェントの中ではとても良い動きを見せていると思う。特に中盤の敵との距離感はこの作戦においても特筆すべきものだと感じる。
+
+
+ここでルールベースエージェントの開発をやめ、ここからは機械学習メインで進んでいこうと思う。
 
 
 ## 機械学習エージェントの作成
 
+ここからは機械学習メインで進んでいくのだが、まず機械学習について軽く触れておこうと思う。
+
+### 機械学習の概要
+
+機械学習には大まかに言うと三種類あり、
+<br>・教師あり学習
+<br>・教師無し学習
+<br>・強化学習 　＜－　今回はコレ
+<br>がある。
+
+強化学習は、試行錯誤と報酬を通じて最も多い報酬を得られるルールを学ばせるのが特徴である。
+
+その強化学習の中でも、
+<br>・価値ベース
+<br>各行動のお得度を採点し、最適な行動を選ぶ。連続的な操作が苦手。
+<br>・方策ベース
+<br>状況を見て、行動の確率を学習する。ブレやすく学習に時間がかかる。
+<br>・アクタークリティック
+<br>上記二つを組み合わせたもの。パラメータが複雑になりやすい。
+
+がなどがあり、今回はアクタークリティックを用いている。
+<br>また、今回はモデルベース学習を行っている。
 
 
+まとめると、今回はお手本アリでそこから学んだアクター（選手）をクリティック（コーチ）が逐一採点しながら試行回数をこなしていく方式を取っている。
 
-<video width="100%" controls playsinline poster="movies/thumnail/shortstage.png">
-  <source src="movies/movies/shortstage_web.mp4" type="video/mp4">
+
+### 報酬について
+
+![図３：報酬説明](images/rewardexplain.png)
+
+報酬はこの図３のような感じに設定する仕組みになっている。ここで見える例で言うと、勝利すると60点、負けると-15点、引き分けだと-12点、ペナルティだと-20点という風に各現象に対して点数付けすることが出来る。ここに見える他にも、ミサイルを避けたら加点、敵との距離に応じて点数増減など様々な行動に対して評価軸を作っている。この報酬の値によってエージェントの学習の方向が定まるため、ここを如何にして工夫できるかが強化学習の結果を大きく左右する。
+
+
+### 学習開始
+
+先ほどのV字型のモデルから学習し、扇形と戦う仕組みで進めていく。
+
+今回はTrainフェーズとEvaluationフェーズを10:2でループさせており、Evaluationの方が安定したプレイで実力が発揮されやすいため、ここではEvaluationの時の例から抜粋して紹介していく。
+
+本検証では計1080回のシミュレーションを実施し、その中で計15回のモデル更新を行った。以下からは学習が進むにつれてエージェントの挙動が変化した特徴的な回を紹介する。
+
+
+#### 初期
+
+このverでは、10回の学習、20回の試行と4回の評価フェーズを回す方式で学習を行った。
+
+序盤はエージェントが頻繁に場外に出てしまい、ペナルティ負けが多発していた。
+
+そのため、ペナルティに非常に強い罰則を設けるも、逆に自爆的な行動を取ってしまうようになった。
+
+<video width="100%" controls playsinline poster="movies/thumnail/ver1penalty.png" onloadedmetadata="this.playbackRate = 2.0;">
+  <source src="movies/movies/ver1penalty.mp4" type="video/mp4">
 </video>
+
+↑敵に追いかけられて自ら境界線の外に出てしまう様子
+
+
+<video width="100%" controls playsinline poster="movies/thumnail/ver1penalty2.png" onloadedmetadata="this.playbackRate = 2.0;">
+  <source src="movies/movies/ver1penalty2.mp4" type="video/mp4">
+</video>
+
+↑開幕自爆してしまう様子
+
+
+当時は気づかなかったが、この時の作戦方策として「４機をまとめて操作する」仕組みを取っており、個人報酬を平均して標準化していたため、単一個体が著しく低い報酬を得る行動をしても相殺され、個別の失敗行動が適切に評価・抑制されない構造的な問題を抱えていた。このシステムの影響により、続く600程の試行でペナルティの解消が出来ず、学習効率が著しく落ちる主な要因となった。
+
+
+これに影響を受けて発生してしまったのが射程外からの攻撃である。
+場外罰則と同じく重い減点を付けたのにも関わらず、頻繁に発生して学習の停滞を引き起こした。
+
+
+<video width="100%" controls playsinline poster="movies/thumnail/longshotlosever1.png" onloadedmetadata="this.playbackRate = 2.0;">
+  <source src="movies/movies/longshotlosever1.mp4" type="video/mp4">
+</video>
+
+↑このような見ていてもどかしくなるようなミスでも報酬の重みと学習回数によって解消しなければいけない
+
+
+
+その後の３回目のモデル変更で射程外射撃の罰則を足すも、逆に増えてしまう
+
+<video width="100%" controls playsinline poster="movies/thumnail/longshot1.png" onloadedmetadata="this.playbackRate = 2.0;">
+  <source src="movies/movies/longshot1.mp4" type="video/mp4">
+</video>
+
+
+この原因の仮説として、減点の値を大きくしすぎたせいでその他の報酬の価値が鈍ってしまう説を考え付いたため、次回の試行からはペナルティの減点を軽くしてみることに。
+
+その後も試行を続けたが、ミサイルを一気に発射して弾切れになったり、場外に出て負けたり等が頻発し、エピソード280回のうち一回も自陣側が勝つことはなかった。
+
+
+結果として、この期間の戦績は以下のようになった。
+
+| 結果 | 試合数 | 割合 | Elimination | timeup | penalty |
+| :---: | ---: | ---: | ---: | ---: | ---: |
+| 勝利 (Win) | 0 | 0.0 | 0 | 0 | 0 |
+| 引き分け (Draw) | 135 | 48.4 | 0 | 115 | 20 |
+| 敗北 (Lose) | 144 | 51.6 | 22 | 0 | 122 |
+
+: 1~280回の戦績 {#tbl-winrate}
+
+
+![図４：初期勝率推移](images/1-280winrate.png)
+
+
+このデータより、ペナルティ負けと時間切れがほぼ半分を占めており、勝率は非常に悪い状況だと分かる。図４から読み取れるように、特にペナルティを強めた時から勝率グラフが急激に降下しており、これは短期的な強化学習に悪影響を与えてたことが判明した。
+
+
+以上より、この初期段階における共通の課題は、以下の５つである
+
+・自陣側の勝利がほぼ無し
+<bc>・ペナルティ負けが頻発
+<bc>・全発射して負けていることが多い
+<bc>・護衛機をほぼ一回も撃破してない
+<bc>・ミサイルが重なって撃たれている
+<bc>・負の報酬が強すぎて正の戦術が学習されにくい
+
+
+
+#### 中期
+
+中期として、281-680回の傾向を以下にまとめていく。
+
+この期間では、10回の学習はそのままで100回の試行と20回の評価フェーズのサイクルを計4回行って経過を観察した。
+
+先ほどのペナルティ負けや連射を抑えるべく、全体的に報酬のスケールを大きくした上で更に罰則を強化して訓練してみるが、これが逆に裏目に出てしまう。
+
+
+以前と同じように行動して大きな減点が発生した結果、どの行動が良いのか分からない局所解状態に陥ってしまった。
+
+
+以下に局所解が顕著に表れていた３つの事例を紹介する。
+
+
+<video width="100%" controls playsinline poster="movies/thumnail/mid1.png" onloadedmetadata="this.playbackRate = 2.0;">
+  <source src="movies/movies/mid1.mp4" type="video/mp4">
+</video>
+
+↑射撃を全然しなくなってしまった例。射撃で得られるポイントが足りなすぎて射撃までの判断に至れない。
+
+
+<video width="100%" controls playsinline poster="movies/thumnail/mid2.png" onloadedmetadata="this.playbackRate = 2.0;">
+  <source src="movies/movies/mid2.mp4" type="video/mp4">
+</video>
+
+↑遠距離射撃をしてしまう例。負の得点を一気に正に持っていける護衛艦撃墜に全ての望みを懸けている。
+
+
+<video width="100%" controls playsinline poster="movies/thumnail/mid4.png" onloadedmetadata="this.playbackRate = 2.0;">
+  <source src="movies/movies/mid4.mp4" type="video/mp4">
+</video>
+
+↑いち早く自爆してしまった例。一人が自爆して試合を終わらせても試合の個人報酬平均はそこまで下がらないからだと思われる。
+
+
+いずれも報酬の不適切なバランスによって引き起こされた学習エラーである。
+<br>この期間中、様々なバランス調整を報酬に施すも、有意な進展は見られずに中期は終わりを迎えた。
+
+
+中期における対戦成績は以下の通りとなった。
+
+| 結果 | 試合数 | 割合 | limination |timeup | penalty |
+| :---: | ---: | ---: | ---: | ---: | ---: |
+| 勝利 (Win) | 1 | 0.2 | 1 | 0 | 0 |
+| 引き分け (Draw) | 53 | 13.2 | 0 | 53 | 0 |
+| 敗北 (Lose) | 346 | 86.5 | 105 | 0 | 241 |
+
+: 281~680回の戦績 {#tbl-winrate}
+
+![図５：中期勝率推移](images/281-680winrate.png)
+
+
+大きすぎる負の値が正の学習を阻害してしまった。その結果、どの行動が最適解か分からない局所解の状態に陥ってしまった。
+
+
+#### 後期
+
+中期の結果を受け、後期では方策を一新した。従来のまとめて操作するシステムを取りやめ、一機ごとに行動の是非を判断する形式に切り替えた。これにより、安定感は多少失われるが、機体ごとの状況や結果に応じた個別の優先度を判断しやすくなった。
+
+
+<video width="100%" controls playsinline poster="movies/thumnail/last1.png" onloadedmetadata="this.playbackRate = 2.0;">
+  <source src="movies/movies/last1.mp4" type="video/mp4">
+</video>
+
+↑一機ごとに別の動きをするようになった様子
+
+
+<video width="100%" controls playsinline poster="movies/thumnail/last2.png" onloadedmetadata="this.playbackRate = 2.0;">
+  <source src="movies/movies/last2.mp4" type="video/mp4">
+</video>
+
+↑敵機の誘導を取り入れた後の試行。自陣へと向かう敵機体をけん制している
+
+
+<video width="100%" controls playsinline poster="movies/thumnail/lastbluewin.png" onloadedmetadata="this.playbackRate = 2.0;">
+  <source src="movies/movies/lastbluewin.mp4" type="video/mp4">
+</video>
+
+↑制限時間間際での辛勝
+
+
+後期における対戦成績を以下に示す。
+
+
+| 結果 | 試合数 | 割合 | limination | timeup | penalty |
+| :---: | ---: | ---: | ---: | ---: | ---: |
+| 勝利 (Win) | 30 | 8.6 | 30 | 0 | 0 |
+| 引き分け (Draw) | 107 | 30.6 | 0 | 107 | 0 |
+| 敗北 (Lose) | 213 | 60.9 | 88 | 0 | 125 |
+
+: 681~1080回の戦績 {#tbl-winrate}
+
+
+![図６：後期勝率推移](images/681-1080winrate.png)
+
+
+図６に示す通り、新しい方策の導入以降勝率が著しく上昇しているのが確認された。また、上昇した後もその値を維持しており、一過性のものではないことを証明している。このまま学習を続けることで更なる勝率の上昇が見込まれる。
+
+
+## 成果
+
+今回の研究を通して有効だったものは以下３つである。
+
+<bd>・個別エージェント報酬への変更
+<bd>・極端な負のペナルティの廃止
+<bd>・報酬バランスの均一化
+
+
+## 問いへの答え
+
+対戦型空戦AIで機械学習型エージェントが高い報酬を確保するためには、整った報酬基盤のみならず、撃破・勝敗・生存・射撃効率・戦術を分離した段階的報酬として設定することが重要。
+
+## 課題
+
+最終的にルールベースエージェントには勝てるようになってきたものの、安定性の面では依然として不安が残る。Episode1000以降でも評価フェーズではRedが支配的で、Blueは時々勝利しているに過ぎない。今後のAIエージェントの課題としては、安定した戦略の策定が第一目標となりそうである。
+<br>その他の課題として、
+
+<br>・護衛機前に弾切れ
+<br>・不安定なミサイル発射判断
+<br>・旋回に対する過剰報酬
+<br>・生存報酬と撃破報酬の塩梅
+
+などと多岐に渡る。
+
+
+また、今回の研究を通じて強化学習の基礎が固まっていないことを実感したので、次回の空戦AIまでにしっかり履修してからまた臨みたい。
+
+## 今後の展望
+
+まだ最終提出締め切りまで3日残っているので、本研究で明らかになった課題を改善してより良いスコアが取れるように尽力したい。今回の研究で得られた課題を最後に改善してこのコンペを終えることが出来たら幸いである。
+
+また、今回のコンペが終わった後も継続して機械学習の勉強は続けていくつもりである。次は自作の環境でシンプルな機械学習から段階的に理解を深めていきたい。
+
+
+
+
+
+

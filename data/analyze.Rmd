@@ -1,0 +1,209 @@
+---
+title: "analyze"
+output: html_document
+---
+
+```{r}
+library(tidyverse)
+
+# データの読み込み（プロジェクトのルートにある場合）
+df <- read_csv("training.csv")
+
+# 最初の数行と列名・データ型を確認
+glimpse(df)
+summary(df)
+```
+
+
+```{r}
+library(tidyverse)
+library(zoo)
+
+# 1. CSVを1行ずつの文字列として読み込む（[-1]で1行目のヘッダーを除外）
+raw_lines <- read_lines("training.csv")[-1]
+
+# 空行があれば除去
+raw_lines <- raw_lines[raw_lines != ""]
+
+# 2. 各行をカンマで分割し、「1番目の要素」と「最後の要素」だけを抜き出す
+df <- map_dfr(raw_lines, function(line) {
+  # カンマで分割して前後の余計な空白・引用符を削除
+  parts <- str_split(line, ",")[[1]] |>
+    str_trim() |>
+    str_remove_all('^"|"$')
+  
+  tibble(
+    episode    = as.numeric(parts[1]),       # 常に1番目（先頭）
+    end_reason = parts[length(parts) - 1],   # 常に後ろから2番目
+    winner1    = parts[length(parts)]        # 常に一番後ろ（末尾）
+  )
+}) |>
+  filter(!is.na(episode)) # 数値変換できなかった不要行があれば除外
+
+# 確認用：正しく抽出できたか先頭・末尾とwinnerの内訳を表示
+head(df)
+tail(df)
+table(df$winner1)
+table(df$end_reason)
+```
+
+
+
+```{r}
+library(tidyverse)
+library(zoo)
+
+df_winrate <- df |>
+  arrange(episode) |>
+  mutate(
+    score = case_when(
+      winner1 == "Blue" ~ 1,
+      winner1 == "Draw" ~ 0.5,
+      TRUE             ~ 0
+    ),
+    score_ma = rollmean(score, k = 20, fill = 0.5, align = "right") * 100
+  ) |>
+  # ★ここで表示したい範囲を指定（例：1〜600エピソード）
+  filter(episode >= 0, episode <= 280)
+
+ggplot(df_winrate, aes(x = episode, y = score_ma)) +
+  geom_line(color = "#1f77b4", linewidth = 1.2) +
+  geom_hline(yintercept = 50, linetype = "dotted", color = "red") +
+  ylim(0, 100) +
+  labs(
+    title = "エピソード0〜280の勝率推移（勝利=1, 引分=0.5 / 20試合移動平均）",
+    x = "エピソードID (episodeid)",
+    y = "勝率スコア (%)"
+  ) +
+  theme_minimal()
+```
+
+
+```{r}
+library(tidyverse)
+library(zoo)
+
+df_winrate <- df |>
+  arrange(episode) |>
+  mutate(
+    score = case_when(
+      winner1 == "Blue" ~ 1,
+      winner1 == "Draw" ~ 0.5,
+      TRUE             ~ 0
+    ),
+    score_ma = rollmean(score, k = 20, fill = NA, align = "right") * 100
+  ) |>
+  # ★ここで表示したい範囲を指定（例：1〜600エピソード）
+  filter(episode >= 281, episode <= 680)
+
+ggplot(df_winrate, aes(x = episode, y = score_ma)) +
+  geom_line(color = "#1f77b4", linewidth = 1.2) +
+  geom_hline(yintercept = 50, linetype = "dotted", color = "red") +
+  ylim(0, 100) +
+  labs(
+    title = "エピソード281〜680の勝率推移（勝利=1, 引分=0.5 / 20試合移動平均）",
+    x = "エピソードID (episodeid)",
+    y = "勝率スコア (%)"
+  ) +
+  theme_minimal()
+```
+
+
+```{r}
+library(tidyverse)
+library(zoo)
+
+df_winrate <- df |>
+  arrange(episode) |>
+  mutate(
+    score = case_when(
+      winner1 == "Blue" ~ 1,
+      winner1 == "Draw" ~ 0.5,
+      TRUE             ~ 0
+    ),
+    score_ma = rollmean(score, k = 20, fill = NA, align = "right") * 100
+  ) |>
+  # ★ここで表示したい範囲を指定（例：1〜600エピソード）
+  filter(episode >= 681, episode <= 1080)
+
+ggplot(df_winrate, aes(x = episode, y = score_ma)) +
+  geom_line(color = "#1f77b4", linewidth = 1.2) +
+  geom_hline(yintercept = 50, linetype = "dotted", color = "red") +
+  ylim(0, 100) +
+  labs(
+    title = "エピソード281〜680の勝率推移（勝利=1, 引分=0.5 / 20試合移動平均）",
+    x = "エピソードID (episodeid)",
+    y = "勝率スコア (%)"
+  ) +
+  theme_minimal()
+```
+
+
+```{r}
+start_ep <- 1
+end_ep   <- 280
+
+# 2. 指定期間内の「勝利・引き分け・敗北」それぞれの数と割合を集計
+period_record <- df |>
+  filter(episode >= start_ep, episode <= end_ep) |>
+  mutate(
+    # 勝敗を3つに明確に分類
+    結果 = case_when(
+      winner1 == "Blue" ~ "勝利 (Win)",
+      winner1 == "Draw" ~ "引き分け (Draw)",
+      TRUE             ~ "敗北 (Lose)"
+    ),
+    # 表の並び順を「勝利 → 引き分け → 敗北」に固定
+    結果 = factor(結果, levels = c("勝利 (Win)", "引き分け (Draw)", "敗北 (Lose)"))
+  ) |>
+  # .drop = FALSE にすることで、もし0件の項目があっても行を省略せず「0」と表示する
+  count(結果, .drop = FALSE, name = "試合数") |>
+  mutate(
+    割合_パーセント = round(試合数 / sum(試合数) * 100, 1)
+  )
+
+period_record
+```
+
+```{r}
+start_ep <- 681
+end_ep   <- 1080
+
+# 指定期間内のデータを抽出して前処理
+df_filtered <- df |>
+  filter(episode >= start_ep, episode <= end_ep) |>
+  mutate(
+    # 勝敗を3つに分類し、並び順を固定
+    結果 = case_when(
+      winner1 == "Blue" ~ "勝利 (Win)",
+      winner1 == "Draw" ~ "引き分け (Draw)",
+      TRUE             ~ "敗北 (Lose)"
+    ),
+    結果 = factor(結果, levels = c("勝利 (Win)", "引き分け (Draw)", "敗北 (Lose)")),
+    # 大文字・小文字のブレを防ぐため小文字に統一
+    reason_lower = str_to_lower(end_reason)
+  )
+
+# 全体の総試合数（分母用）
+total_games <- nrow(df_filtered)
+
+# 結果ごとに試合数・全体割合・各決着理由の割合を集計
+period_record <- df_filtered |>
+  group_by(結果, .drop = FALSE) |>
+  summarise(
+    試合数 = n(),
+    # 全体に対する割合（%）
+    割合 = round(試合数 / total_games * 100, 1),
+    # 各結果（勝・分・敗）の中での決着理由の内訳割合（%）※試合数0のときは0にする
+    #Elimination割合 = if_else(試合数 > 0, round(sum(reason_lower == "elimination", na.rm = TRUE) / 試合数 * 100, 1), 0),
+    #timeup割合      = if_else(試合数 > 0, round(sum(reason_lower == "timeup", na.rm = TRUE) / 試合数 * 100, 1), 0),
+    #penalty割合     = if_else(試合数 > 0, round(sum(reason_lower == "penalty", na.rm = TRUE) / 試合数 * 100, 1), 0),
+    limination = sum(reason_lower == "elimination", na.rm = TRUE),
+    timeup      = (sum(reason_lower == "timeup", na.rm = TRUE)),
+    penalty     = (sum(reason_lower == "penalty", na.rm = TRUE)),
+    .groups = "drop"
+  )
+
+# 表示（Quartoの表にする場合は knitr::kable(period_record) にする）
+period_record
+```

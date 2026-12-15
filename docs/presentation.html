@@ -46,6 +46,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-59b6da75df3a5664e224ba7be699d449.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -154,8 +157,19 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#標準型" id="toc-標準型" class="nav-link" data-scroll-target="#標準型">標準型</a></li>
   <li><a href="#v字型" id="toc-v字型" class="nav-link" data-scroll-target="#v字型">V字型</a></li>
+  <li><a href="#点攻め型" id="toc-点攻め型" class="nav-link" data-scroll-target="#点攻め型">３点攻め型</a></li>
+  <li><a href="#扇型" id="toc-扇型" class="nav-link" data-scroll-target="#扇型">扇型</a></li>
   </ul></li>
-  <li><a href="#機械学習エージェントの作成" id="toc-機械学習エージェントの作成" class="nav-link" data-scroll-target="#機械学習エージェントの作成">機械学習エージェントの作成</a></li>
+  <li><a href="#機械学習エージェントの作成" id="toc-機械学習エージェントの作成" class="nav-link" data-scroll-target="#機械学習エージェントの作成">機械学習エージェントの作成</a>
+  <ul class="collapse">
+  <li><a href="#機械学習の概要" id="toc-機械学習の概要" class="nav-link" data-scroll-target="#機械学習の概要">機械学習の概要</a></li>
+  <li><a href="#報酬について" id="toc-報酬について" class="nav-link" data-scroll-target="#報酬について">報酬について</a></li>
+  <li><a href="#学習開始" id="toc-学習開始" class="nav-link" data-scroll-target="#学習開始">学習開始</a></li>
+  </ul></li>
+  <li><a href="#成果" id="toc-成果" class="nav-link" data-scroll-target="#成果">成果</a></li>
+  <li><a href="#問いへの答え" id="toc-問いへの答え" class="nav-link" data-scroll-target="#問いへの答え">問いへの答え</a></li>
+  <li><a href="#課題" id="toc-課題" class="nav-link" data-scroll-target="#課題">課題</a></li>
+  <li><a href="#今後の展望" id="toc-今後の展望" class="nav-link" data-scroll-target="#今後の展望">今後の展望</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -211,7 +225,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="概要" class="level1">
 <h1>概要</h1>
 <p>まず、空戦AIの概要を説明する。 <br>戦闘機と護衛機で編成を組み、指定された空間で敵と戦う空戦ゲームシミュレーションである。</p>
-<p><img src="images/AC5explain.png" class="img-fluid" alt="図１：空戦AIチャレンジ説明"> このように護衛艦1機と戦闘機4機でチームを組み、様々な相手と戦う仕組みになっている。 <br>敵の護衛機を倒したらこちらの勝利、逆にこちらの護衛機を倒されたらこちらの負けである。 <br>制限時間があり、1800sを超えたら引き分けとなる <br>場外に一定時間出続けるとペナルティ負けとなる</p>
+<p><img src="images/AC5explain.png" class="img-fluid" alt="図２：空戦AIチャレンジ説明"> この図２のように護衛艦1機と戦闘機4機でチームを組み、様々な相手と戦う仕組みになっている。 <br>敵の護衛機を倒したらこちらの勝利、逆にこちらの護衛機を倒されたらこちらの負けである。 <br>制限時間があり、1800sを超えたら引き分けとなる <br>場外に一定時間出続けるとペナルティ負けとなる</p>
 <p>更に、今回のコンペの点数計算として <br>勝者 <br>・勝利点0.6に加え、命中率ボーナス(0ー0.1)と時間ボーナス(0ー0.1) <br>敗者 <br>・１- (勝者の得点) <br>となっているため、試合展開が点数に繋がりやすい条件になっている。</p>
 <p>また、ボーナスの詳細として、 <br>・900s以内の撃破で時間に応じたボーナス点付与 <br>・誘導弾の命中率に基づくボーナス点付与 となっているため、この二つの要素を特に気にしていきたい所。</p>
 <p>このコンペにはオープンとユースの二つの部門があり、今回参加するのはユース部門である。 部門の概要は以下の通りである。</p>
@@ -275,16 +289,16 @@ ul.task-list li input[type="checkbox"] {
 <section id="標準型" class="level3">
 <h3 class="anchored" data-anchor-id="標準型">標準型</h3>
 <p>まずは、空戦AIを理解するためにチュートリアルに入っていた基本的なエージェント同士を戦わせて、動きを確認する。</p>
-<video width="100%" controls="" playsinline="" poster="movies/thumnail/ver1.png">
+<video width="100%" controls="" playsinline="" poster="movies/thumnail/ver1.png" onloadedmetadata="this.playbackRate = 2.0;">
 <source src="movies/movies/ver1.mp4" type="video/mp4">
 </video>
 <p>このように、移動・発射の２つの行動を駆使して敵を倒す仕組みになっている。</p>
 <p>手始めに、ミサイル発射を強化して、連発できるようにした結果がこちら。この時の自チームは青である。</p>
-<video width="100%" controls="" playsinline="" poster="movies/thumnail/ver1.2alter.png">
+<video width="100%" controls="" playsinline="" poster="movies/thumnail/ver1.2alter.png" onloadedmetadata="this.playbackRate = 2.0;">
 <source src="movies/movies/ver1.2alter.mp4" type="video/mp4">
 </video>
 <p>敵を素早く倒せるようになったのが見て取れる。</p>
-<p>しかし、護衛機の元にたどり着いても残弾が残り一発しかなく、それも外してしまっている。 ここまで敵を倒しても、敵の護衛機を倒せずに時間切れとなってしまっては0.5点しかもらえない。もし勝ってたら、勝ち点0.6に加え、時間報酬と命中報酬も獲得できるため、1.5倍ほどの点差がつく可能性も考えられる。</p>
+<p>しかし、護衛機の元にたどり着いても残弾が残り一発しかなく、それも外してしまっている。 ここまで敵を倒しても、敵の護衛機を倒せずに時間切れとなってしまっては0.5点しかもらえない。もしここで勝ち切れていたら、勝ち点0.6に加え、時間報酬と命中報酬も獲得できるため、1.5倍ほどの点差がつく可能性も考えられる。</p>
 <p>ミサイルの発射距離、残弾管理の重要性が分かる一戦となっている。</p>
 </section>
 <section id="v字型" class="level3">
@@ -293,18 +307,333 @@ ul.task-list li input[type="checkbox"] {
 <p>この戦略では、上下二手に分かれてＶ字型に動くことで、</p>
 <p>・敵の意表を突いて攻撃 <br>・索敵範囲の拡大 <br>・挟み撃ちによる敵レーダーの錯乱 <br>・敵護衛機への接近しやすさ</p>
 <p>などを狙ったものになっている。</p>
-<p>実際に戦ってみて、勝利パターンと敗北パターンの両方が取得できたので見て行こうと思う。</p>
+<p>実際に戦ってみて、勝利パターンと敗北パターンの両方が取得できたので見て行こうと思う。 <br>この時の自編成は赤色である。</p>
 <p>まずは勝利パターン。</p>
-<video width="100%" controls="" playsinline="" poster="movies/thumnail/Vshapewin.png">
+<video width="100%" controls="" playsinline="" poster="movies/thumnail/Vshapewin.png" onloadedmetadata="this.playbackRate = 2.0;">
 <source src="movies/movies/Vshapewin.mp4" type="video/mp4">
 </video>
+<p>この戦術がうまく機能すると、この例のように敵を翻弄することが可能になる。この動画では上の機体達に敵が誘導され、下ルートの機体が敵からの妨害を受けずに敵護衛艦へと到達出来ている。誘導している味方が倒されたとしても、その間に稼いだ距離があるため、敵が自陣に到達するよりも前に敵陣へ乗り込むことが出来る。また、戦闘面においても2機一組で動いているため、敵1機と遭遇してもミサイルの数で圧倒できる可能性があるのが強みである。</p>
+<p>このように先ほどの戦略より強いかと思われたV字型にも、弱点が存在する。</p>
+<video width="100%" controls="" playsinline="" poster="movies/thumnail/Vshapelose.png" onloadedmetadata="this.playbackRate = 2.0;">
+<source src="movies/movies/Vshapelose.mp4" type="video/mp4">
+</video>
+<p>この動画を見ると先ほどとは打って変わって弱みが浮き彫りになってくる。いくつか考えられるので順に羅列していこうと思う。</p>
+<p><br>・開始位置 <br>このコンペでは戦闘機の初期位置が毎回ランダムに決まるため、このように思うようにV字を描けないことがある。 <br>・被弾率の上昇 <br>2機重なって移動する事には弱みもある。敵がミサイルを同時に複数発射した場合、巻き込まれ事故が発生してしまう可能性が高い。機体の速度や旋回性能に制限が設けられている都合上、そのような状況に陥った際に二人とも生存できる可能性は限りなく低くなってしまう。 <br>・狙撃対象の重複 <br>レーダー関連に何らかの工夫を凝らさないと、同じ敵を狙ってミサイルを無駄にしてしまったり、敵からの反撃を許してしまう場面が増えてしまう。</p>
+<p>更にこれはこの作戦に限った話ではないが、当たる敵が多種多様なことを考えても、柔軟性の面でこの作戦は問題があると言える。 敵が想定と違う行動を取っただけでこの作戦が破綻する可能性は十分にあると感じた。</p>
+<p>このようなピーキーな作戦は刺さる敵には勝てるが、結局勝率はそこまで出せずにスコアが伸び悩んでしまうのがもったいないところである。</p>
+<p>この課題点に対する解決案として、レーダーを常に左右に振る作戦を組み込んでみた。 その時の映像がこれである。</p>
+<video width="100%" controls="" playsinline="" poster="movies/thumnail/V1.3win.png" onloadedmetadata="this.playbackRate = 2.0;">
+<source src="movies/movies/V1.3win.mp4" type="video/mp4">
+</video>
+<p>レーダーを振ることで敵を早く検知しやすくなり、先ほどよりも機動力が上がっているのが見て取れる。次の行動へのつなげやすさもあり、先ほどの懸念点である中央抜けもこの方式だと軽減できそうでかなり好印象である。</p>
+<p>現に、現時点でのルールベースエージェントの中で２番目に高いスコアを記録している。しかし、この作戦も漏れなくルールベースによる行動の固定化に縛られているため、スコアが伸び悩んでいるのが現状である。</p>
+</section>
+<section id="点攻め型" class="level3">
+<h3 class="anchored" data-anchor-id="点攻め型">３点攻め型</h3>
+<p>次に試してみたのは先ほどの標準型とV字型を組み合わせた３点分離型である。 <br>しかし、中央の被弾事故の多さと翼撃機の対応力の減少により、あまり良い成績を発揮できなかった。 <br>参考までに動画を添付しておく。</p>
+<video width="100%" controls="" playsinline="" poster="movies/thumnail/v1.5.png" onloadedmetadata="this.playbackRate = 2.0;">
+<source src="movies/movies/v1.5.mp4" type="video/mp4">
+</video>
+</section>
+<section id="扇型" class="level3">
+<h3 class="anchored" data-anchor-id="扇型">扇型</h3>
+<p>この戦略が今回のルールベース方式での最後の型となっている。徐々に扇形に展開していくことで敵の発見率を上げ、かつ味方の戦闘に巻き込まれない間隔をあけることをコンセプトとした戦術である。結論から言うと、この型が一番高スコアを獲得することが出来た。自分の戦略同士の対決でも高確率でこの型が勝利しているので、今までの戦術内の最強で間違いないと言えるだろう。</p>
+<p>この型を作るにあたって、これまでの型の反省点を改善したものを作るという明確な目標があった。 <br>そのため、 <br>・味方との距離感 <br>・敵の討ち漏らし <br>・機動力 <br>・残弾数 <br>・ミサイルの発射距離 <br>　のすべてをカバーするようにしようとした結果、この扇形陣形が一番良いのではないかという結論に至った。</p>
+<p>実際に戦ってみた映像がこちら。</p>
+<video width="100%" controls="" playsinline="" poster="movies/thumnail/v1.6win.png" onloadedmetadata="this.playbackRate = 2.0;">
+<source src="movies/movies/v1.6win.mp4" type="video/mp4">
+</video>
+<p>そして、ここから更に回避面での改良を加えたものがこちら。</p>
+<video width="100%" controls="" playsinline="" poster="movies/thumnail/.png" onloadedmetadata="this.playbackRate = 2.0;">
+<source src="movies/movies/.mp4" type="video/mp4">
+</video>
+<p>敵からの攻撃を早めに回避するように意識しているのが伝わると思う。</p>
+<p>最後に距離感の数値などに調整を加えて出来上がった完成系がこちら。</p>
+<video width="100%" controls="" playsinline="" poster="movies/thumnail/.png" onloadedmetadata="this.playbackRate = 2.0;">
+<source src="movies/movies/.mp4" type="video/mp4">
+</video>
+<p>敵からの攻撃を華麗に避けつつ、ミサイルがほぼ当たる距離まで入り込んでから発射しているのが分かる。その後もレーダーを振って奇襲に備えたりとルールベースエージェントの中ではとても良い動きを見せていると思う。特に中盤の敵との距離感はこの作戦においても特筆すべきものだと感じる。</p>
+<p>ここでルールベースエージェントの開発をやめ、ここからは機械学習メインで進んでいこうと思う。</p>
 </section>
 </section>
 <section id="機械学習エージェントの作成" class="level2">
 <h2 class="anchored" data-anchor-id="機械学習エージェントの作成">機械学習エージェントの作成</h2>
-<video width="100%" controls="" playsinline="" poster="movies/thumnail/shortstage.png">
-<source src="movies/movies/shortstage_web.mp4" type="video/mp4">
+<p>ここからは機械学習メインで進んでいくのだが、まず機械学習について軽く触れておこうと思う。</p>
+<section id="機械学習の概要" class="level3">
+<h3 class="anchored" data-anchor-id="機械学習の概要">機械学習の概要</h3>
+<p>機械学習には大まかに言うと三種類あり、 <br>・教師あり学習 <br>・教師無し学習 <br>・強化学習 　＜－　今回はコレ <br>がある。</p>
+<p>強化学習は、試行錯誤と報酬を通じて最も多い報酬を得られるルールを学ばせるのが特徴である。</p>
+<p>その強化学習の中でも、 <br>・価値ベース <br>各行動のお得度を採点し、最適な行動を選ぶ。連続的な操作が苦手。 <br>・方策ベース <br>状況を見て、行動の確率を学習する。ブレやすく学習に時間がかかる。 <br>・アクタークリティック <br>上記二つを組み合わせたもの。パラメータが複雑になりやすい。</p>
+<p>がなどがあり、今回はアクタークリティックを用いている。 <br>また、今回はモデルベース学習を行っている。</p>
+<p>まとめると、今回はお手本アリでそこから学んだアクター（選手）をクリティック（コーチ）が逐一採点しながら試行回数をこなしていく方式を取っている。</p>
+</section>
+<section id="報酬について" class="level3">
+<h3 class="anchored" data-anchor-id="報酬について">報酬について</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/rewardexplain.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="図３：報酬説明"><img src="images/rewardexplain.png" class="img-fluid figure-img" alt="図３：報酬説明"></a></p>
+<figcaption>図３：報酬説明</figcaption>
+</figure>
+</div>
+<p>報酬はこの図３のような感じに設定する仕組みになっている。ここで見える例で言うと、勝利すると60点、負けると-15点、引き分けだと-12点、ペナルティだと-20点という風に各現象に対して点数付けすることが出来る。ここに見える他にも、ミサイルを避けたら加点、敵との距離に応じて点数増減など様々な行動に対して評価軸を作っている。この報酬の値によってエージェントの学習の方向が定まるため、ここを如何にして工夫できるかが強化学習の結果を大きく左右する。</p>
+</section>
+<section id="学習開始" class="level3">
+<h3 class="anchored" data-anchor-id="学習開始">学習開始</h3>
+<p>先ほどのV字型のモデルから学習し、扇形と戦う仕組みで進めていく。</p>
+<p>今回はTrainフェーズとEvaluationフェーズを10:2でループさせており、Evaluationの方が安定したプレイで実力が発揮されやすいため、ここではEvaluationの時の例から抜粋して紹介していく。</p>
+<p>本検証では計1080回のシミュレーションを実施し、その中で計15回のモデル更新を行った。以下からは学習が進むにつれてエージェントの挙動が変化した特徴的な回を紹介する。</p>
+<section id="初期" class="level4">
+<h4 class="anchored" data-anchor-id="初期">初期</h4>
+<p>このverでは、10回の学習、20回の試行と4回の評価フェーズを回す方式で学習を行った。</p>
+<p>序盤はエージェントが頻繁に場外に出てしまい、ペナルティ負けが多発していた。</p>
+<p>そのため、ペナルティに非常に強い罰則を設けるも、逆に自爆的な行動を取ってしまうようになった。</p>
+<video width="100%" controls="" playsinline="" poster="movies/thumnail/ver1penalty.png" onloadedmetadata="this.playbackRate = 2.0;">
+<source src="movies/movies/ver1penalty.mp4" type="video/mp4">
 </video>
+<p>↑敵に追いかけられて自ら境界線の外に出てしまう様子</p>
+<video width="100%" controls="" playsinline="" poster="movies/thumnail/ver1penalty2.png" onloadedmetadata="this.playbackRate = 2.0;">
+<source src="movies/movies/ver1penalty2.mp4" type="video/mp4">
+</video>
+<p>↑開幕自爆してしまう様子</p>
+<p>当時は気づかなかったが、この時の作戦方策として「４機をまとめて操作する」仕組みを取っており、個人報酬を平均して標準化していたため、単一個体が著しく低い報酬を得る行動をしても相殺され、個別の失敗行動が適切に評価・抑制されない構造的な問題を抱えていた。このシステムの影響により、続く600程の試行でペナルティの解消が出来ず、学習効率が著しく落ちる主な要因となった。</p>
+<p>これに影響を受けて発生してしまったのが射程外からの攻撃である。 場外罰則と同じく重い減点を付けたのにも関わらず、頻繁に発生して学習の停滞を引き起こした。</p>
+<video width="100%" controls="" playsinline="" poster="movies/thumnail/longshotlosever1.png" onloadedmetadata="this.playbackRate = 2.0;">
+<source src="movies/movies/longshotlosever1.mp4" type="video/mp4">
+</video>
+<p>↑このような見ていてもどかしくなるようなミスでも報酬の重みと学習回数によって解消しなければいけない</p>
+<p>その後の３回目のモデル変更で射程外射撃の罰則を足すも、逆に増えてしまう</p>
+<video width="100%" controls="" playsinline="" poster="movies/thumnail/longshot1.png" onloadedmetadata="this.playbackRate = 2.0;">
+<source src="movies/movies/longshot1.mp4" type="video/mp4">
+</video>
+<p>この原因の仮説として、減点の値を大きくしすぎたせいでその他の報酬の価値が鈍ってしまう説を考え付いたため、次回の試行からはペナルティの減点を軽くしてみることに。</p>
+<p>その後も試行を続けたが、ミサイルを一気に発射して弾切れになったり、場外に出て負けたり等が頻発し、エピソード280回のうち一回も自陣側が勝つことはなかった。</p>
+<p>結果として、この期間の戦績は以下のようになった。</p>
+<div id="tbl-winrate" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-winrate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;7.1: 1~280回の戦績
+</figcaption>
+<div aria-describedby="tbl-winrate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">結果</th>
+<th style="text-align: right;">試合数</th>
+<th style="text-align: right;">割合</th>
+<th style="text-align: right;">Elimination</th>
+<th style="text-align: right;">timeup</th>
+<th style="text-align: right;">penalty</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">勝利 (Win)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">引き分け (Draw)</td>
+<td style="text-align: right;">135</td>
+<td style="text-align: right;">48.4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">115</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">敗北 (Lose)</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">51.6</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">122</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/1-280winrate.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="図４：初期勝率推移"><img src="images/1-280winrate.png" class="img-fluid figure-img" alt="図４：初期勝率推移"></a></p>
+<figcaption>図４：初期勝率推移</figcaption>
+</figure>
+</div>
+<p>このデータより、ペナルティ負けと時間切れがほぼ半分を占めており、勝率は非常に悪い状況だと分かる。図４から読み取れるように、特にペナルティを強めた時から勝率グラフが急激に降下しており、これは短期的な強化学習に悪影響を与えてたことが判明した。</p>
+<p>以上より、この初期段階における共通の課題は、以下の５つである</p>
+<p>・自陣側の勝利がほぼ無し <bc>・ペナルティ負けが頻発 <bc>・全発射して負けていることが多い <bc>・護衛機をほぼ一回も撃破してない <bc>・ミサイルが重なって撃たれている <bc>・負の報酬が強すぎて正の戦術が学習されにくい</bc></bc></bc></bc></bc></p>
+</section>
+<section id="中期" class="level4">
+<h4 class="anchored" data-anchor-id="中期">中期</h4>
+<p>中期として、281-680回の傾向を以下にまとめていく。</p>
+<p>この期間では、10回の学習はそのままで100回の試行と20回の評価フェーズのサイクルを計4回行って経過を観察した。</p>
+<p>先ほどのペナルティ負けや連射を抑えるべく、全体的に報酬のスケールを大きくした上で更に罰則を強化して訓練してみるが、これが逆に裏目に出てしまう。</p>
+<p>以前と同じように行動して大きな減点が発生した結果、どの行動が良いのか分からない局所解状態に陥ってしまった。</p>
+<p>以下に局所解が顕著に表れていた３つの事例を紹介する。</p>
+<video width="100%" controls="" playsinline="" poster="movies/thumnail/mid1.png" onloadedmetadata="this.playbackRate = 2.0;">
+<source src="movies/movies/mid1.mp4" type="video/mp4">
+</video>
+<p>↑射撃を全然しなくなってしまった例。射撃で得られるポイントが足りなすぎて射撃までの判断に至れない。</p>
+<video width="100%" controls="" playsinline="" poster="movies/thumnail/mid2.png" onloadedmetadata="this.playbackRate = 2.0;">
+<source src="movies/movies/mid2.mp4" type="video/mp4">
+</video>
+<p>↑遠距離射撃をしてしまう例。負の得点を一気に正に持っていける護衛艦撃墜に全ての望みを懸けている。</p>
+<video width="100%" controls="" playsinline="" poster="movies/thumnail/mid4.png" onloadedmetadata="this.playbackRate = 2.0;">
+<source src="movies/movies/mid4.mp4" type="video/mp4">
+</video>
+<p>↑いち早く自爆してしまった例。一人が自爆して試合を終わらせても試合の個人報酬平均はそこまで下がらないからだと思われる。</p>
+<p>いずれも報酬の不適切なバランスによって引き起こされた学習エラーである。 <br>この期間中、様々なバランス調整を報酬に施すも、有意な進展は見られずに中期は終わりを迎えた。</p>
+<p>中期における対戦成績は以下の通りとなった。</p>
+<div id="tbl-winrate" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-winrate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;7.2: 281~680回の戦績
+</figcaption>
+<div aria-describedby="tbl-winrate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">結果</th>
+<th style="text-align: right;">試合数</th>
+<th style="text-align: right;">割合</th>
+<th style="text-align: right;">limination</th>
+<th style="text-align: right;">timeup</th>
+<th style="text-align: right;">penalty</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">勝利 (Win)</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">引き分け (Draw)</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">13.2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">敗北 (Lose)</td>
+<td style="text-align: right;">346</td>
+<td style="text-align: right;">86.5</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">241</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/281-680winrate.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="図５：中期勝率推移"><img src="images/281-680winrate.png" class="img-fluid figure-img" alt="図５：中期勝率推移"></a></p>
+<figcaption>図５：中期勝率推移</figcaption>
+</figure>
+</div>
+<p>大きすぎる負の値が正の学習を阻害してしまった。その結果、どの行動が最適解か分からない局所解の状態に陥ってしまった。</p>
+</section>
+<section id="後期" class="level4">
+<h4 class="anchored" data-anchor-id="後期">後期</h4>
+<p>中期の結果を受け、後期では方策を一新した。従来のまとめて操作するシステムを取りやめ、一機ごとに行動の是非を判断する形式に切り替えた。これにより、安定感は多少失われるが、機体ごとの状況や結果に応じた個別の優先度を判断しやすくなった。</p>
+<video width="100%" controls="" playsinline="" poster="movies/thumnail/last1.png" onloadedmetadata="this.playbackRate = 2.0;">
+<source src="movies/movies/last1.mp4" type="video/mp4">
+</video>
+<p>↑一機ごとに別の動きをするようになった様子</p>
+<video width="100%" controls="" playsinline="" poster="movies/thumnail/last2.png" onloadedmetadata="this.playbackRate = 2.0;">
+<source src="movies/movies/last2.mp4" type="video/mp4">
+</video>
+<p>↑敵機の誘導を取り入れた後の試行。自陣へと向かう敵機体をけん制している</p>
+<video width="100%" controls="" playsinline="" poster="movies/thumnail/lastbluewin.png" onloadedmetadata="this.playbackRate = 2.0;">
+<source src="movies/movies/lastbluewin.mp4" type="video/mp4">
+</video>
+<p>↑制限時間間際での辛勝</p>
+<p>後期における対戦成績を以下に示す。</p>
+<div id="tbl-winrate" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-winrate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;7.3: 681~1080回の戦績
+</figcaption>
+<div aria-describedby="tbl-winrate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">結果</th>
+<th style="text-align: right;">試合数</th>
+<th style="text-align: right;">割合</th>
+<th style="text-align: right;">limination</th>
+<th style="text-align: right;">timeup</th>
+<th style="text-align: right;">penalty</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">勝利 (Win)</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">8.6</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">引き分け (Draw)</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">30.6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">敗北 (Lose)</td>
+<td style="text-align: right;">213</td>
+<td style="text-align: right;">60.9</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">125</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/681-1080winrate.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="図６：後期勝率推移"><img src="images/681-1080winrate.png" class="img-fluid figure-img" alt="図６：後期勝率推移"></a></p>
+<figcaption>図６：後期勝率推移</figcaption>
+</figure>
+</div>
+<p>図６に示す通り、新しい方策の導入以降勝率が著しく上昇しているのが確認された。また、上昇した後もその値を維持しており、一過性のものではないことを証明している。このまま学習を続けることで更なる勝率の上昇が見込まれる。</p>
+</section>
+</section>
+</section>
+<section id="成果" class="level2">
+<h2 class="anchored" data-anchor-id="成果">成果</h2>
+<p>今回の研究を通して有効だったものは以下３つである。</p>
+<p><bd>・個別エージェント報酬への変更 <bd>・極端な負のペナルティの廃止 <bd>・報酬バランスの均一化</bd></bd></bd></p>
+</section>
+<section id="問いへの答え" class="level2">
+<h2 class="anchored" data-anchor-id="問いへの答え">問いへの答え</h2>
+<p>対戦型空戦AIで機械学習型エージェントが高い報酬を確保するためには、整った報酬基盤のみならず、撃破・勝敗・生存・射撃効率・戦術を分離した段階的報酬として設定することが重要。</p>
+</section>
+<section id="課題" class="level2">
+<h2 class="anchored" data-anchor-id="課題">課題</h2>
+<p>最終的にルールベースエージェントには勝てるようになってきたものの、安定性の面では依然として不安が残る。Episode1000以降でも評価フェーズではRedが支配的で、Blueは時々勝利しているに過ぎない。今後のAIエージェントの課題としては、安定した戦略の策定が第一目標となりそうである。 <br>その他の課題として、</p>
+<p><br>・護衛機前に弾切れ <br>・不安定なミサイル発射判断 <br>・旋回に対する過剰報酬 <br>・生存報酬と撃破報酬の塩梅</p>
+<p>などと多岐に渡る。</p>
+<p>また、今回の研究を通じて強化学習の基礎が固まっていないことを実感したので、次回の空戦AIまでにしっかり履修してからまた臨みたい。</p>
+</section>
+<section id="今後の展望" class="level2">
+<h2 class="anchored" data-anchor-id="今後の展望">今後の展望</h2>
+<p>まだ最終提出締め切りまで3日残っているので、本研究で明らかになった課題を改善してより良いスコアが取れるように尽力したい。今回の研究で得られた課題を最後に改善してこのコンペを終えることが出来たら幸いである。</p>
+<p>また、今回のコンペが終わった後も継続して機械学習の勉強は続けていくつもりである。次は自作の環境でシンプルな機械学習から段階的に理解を深めていきたい。</p>
 
 
 </section>
@@ -724,6 +1053,38 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
